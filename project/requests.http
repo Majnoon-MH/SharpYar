@@ -1,0 +1,21 @@
+@host = http://127.0.0.1:5182
+
+GET {{host}}/books
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{"title":"Emma"}
+
+###
+GET {{host}}/books/2
+
+###
+GET {{host}}/books/9999
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{"title":" "}
