@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 
 var builder = WebApplication.CreateBuilder(args);
+// A single in-memory store serves every request until the host stops.
 // یک مخزن مشترک برای همهٔ درخواست‌ها تا وقتی برنامه اجرا می‌شود
 builder.Services.AddSingleton<BookStore>();
 var app = builder.Build();
@@ -23,6 +24,7 @@ app.MapPost("/books", (NewBook input, BookStore store) =>
     return Results.Created($"/books/{book.Id}", book);
 });
 
+// Add the final exercise above app.Run().
 // تمرین پایانی را پیش از این خط اضافه کنید
 app.Run();
 
@@ -49,4 +51,6 @@ public class BookStore
     }
 }
 
+// Make the entry point visible to WebApplicationFactory in the tests.
+// پروژهٔ آزمون برای ساخت میزبان به نقطهٔ شروع برنامه دسترسی دارد.
 public partial class Program { }

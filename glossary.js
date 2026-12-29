@@ -1,0 +1,70 @@
+'use strict';
+const englishTerms=[["The language","The language used here to write console programs and web services."],
+["Runtime and libraries","A platform that runs your code and supplies tools like Console and List."],
+["Development kit","The compiler, command-line tools and other files needed to build .NET apps."],
+["Command line","A way to run tools by typing commands in a terminal."],
+["Version control","A tool that keeps a history of changes to project files."],
+["Named storage","A name that holds a value of a specific type."],
+["Text","A sequence of UTF-16 units. String operations return new text."],
+["Boolean","A value that is either true or false. A condition uses this to choose a path."],
+["Repetition","A way to repeat a block while a condition holds or once for each item."],
+["Named action","A function defined by a type. It may take arguments and return a value."],
+["Fixed-length sequence","An ordered group of slots of the same type. The first index is zero."],
+["Resizable list","An ordered collection that can grow and shrink as you work."],
+["Key lookup","A collection mapping each unique key to a value."],
+["Runtime failure","An object that reports a problem and can be caught by an appropriate handler."],
+["Query operators","Tools for filtering, sorting and transforming data in C#."],
+["Object definition","A reference type that describes related data and behavior."],
+["Initialization","Code that sets up a new instance when you create it."],
+["Contract","A description of the members that an implementing type must supply."],
+["Type parameter","A definition that can be used with different types, like a list of integers or books."],
+["Missing value","The absence of an object reference or a value in a nullable type."],
+["Short function","An unnamed function, often passed into a query to describe a rule."],
+["Data format","Text used to exchange structured data between programs."],
+["Work in progress","An object representing an operation that can complete, fail or be canceled."],
+["Dependency injection","Supplying the objects a class needs, often through the constructor."],
+["Database language","Instructions for reading and changing data in a relational database."],
+["Object mapping","A .NET library for working with a database using C# objects and queries."],
+["Web framework","The .NET framework for building web apps and services."],
+["Application interface","A contract for calling a service or component, such as a set of book routes."],
+["Web protocol","Rules for exchanging messages with methods, headers, content and status codes."],
+["Transfer object","A type describing the data sent into or out of a service."],
+["Request step","Code that can inspect a request and response and pass control to the next step."],
+["Temporary storage","A copy kept so later calls can reuse a previous result."],
+["Design principles","Five guidelines for responsibilities, contracts and dependencies in object-oriented code."],
+["Test framework","A .NET tool for organizing tests and checking assertions automatically."],
+["Continuous integration","Building and testing changes each time they are integrated into shared code."]];
+const extraTerms=[["41","Namespace","Name group","Groups related names and helps prevent conflicts between libraries.","فضای نام","نوع‌های مرتبط را زیر یک نام گروه‌بندی می‌کند تا نام‌ها تداخل نداشته باشند."],
+["41","Compiler","Code translation","Checks your program and turns its source into instructions for the runtime.","کامپایلر","متن برنامه را بررسی و به دستورهای مناسب محیط اجرا تبدیل می‌کند."],
+["42","decimal","Decimal number","A base-ten type for calculations such as prices.","عدد ده‌دهی","نوعی برای محاسبه در مبنای ده، مثلاً محاسبهٔ قیمت."],
+["44","Cast","Type conversion","An explicit request to convert or view a value as another type.","تبدیل صریح","درخواست مشخص برنامه‌نویس برای تبدیل یا دیدن مقدار به شکل نوع دیگر."],
+["45","Scope","Visibility of names","The region of code where a name can be used.","محدوده","بخشی از کد که دسترسی به یک نام در آن امکان‌پذیر است."],
+["48","ref","Reference parameter","Lets a method use and update the variable supplied by its caller.","پارامتر ارجاعی","اجازه می‌دهد متد همان متغیر فرستاده‌شده را تغییر بدهد."],
+["49","Tuple","Value group","Several values held together in a specific order.","تاپل","چند مقدار کنار هم با ترتیب مشخص."],
+["50","enum","Named states","A value type that assigns names to a set of numeric constants.","نوع شمارشی","نوعی مقداری با چند نام برای ثابت‌های عددی."],
+["51","HashSet","Unique items","A collection that keeps only one of each equal value.","مجموعهٔ یکتا","مجموعه‌ای که هر مقدار را تنها یک بار می‌پذیرد."],
+["52","Queue","First in, first out","A collection that serves the oldest queued item first.","صف","ساختاری که اولین ورودی را اول خارج می‌کند."],
+["52","Stack","Last in, first out","A collection that returns the most recently added item first.","پشته","ساختاری که آخرین ورودی را اول خارج می‌کند."],
+["53","IEnumerable","Sequence","An interface for getting items one at a time through iteration.","دنبالهٔ قابل پیمایش","رابطی برای دریافت یکی‌یکی عضوها هنگام پیمایش."],
+["56","struct","Value type","A type whose value is copied on ordinary assignment.","ساختار","نوعی که در انتساب عادی مقدار آن کپی می‌شود."],
+["60","Delegate","Callable value","A type that describes which parameters and return type a function must have.","نماینده","نوعی برای مشخص کردن ورودی و خروجی تابع."],
+["61","Breakpoint","Pause for inspection","A place in the debugger to stop and inspect your program while it runs.","نقطهٔ توقف","محلی برای توقف اجرای برنامه و بررسی مقادیر با اشکال‌زدا."],
+["62","IDisposable","Cleanup contract","An interface for releasing resources when you finish using an object.","رابط آزادسازی","قراردادی برای آزاد کردن منابع پس از پایان استفاده از شیء."],
+["64","CancellationToken","Stop signal","A value that lets an operation notice a request to stop.","نشانهٔ لغو","مقداری که به عملیات امکان تشخیص درخواست توقف را می‌دهد."],
+["66","NuGet","Package manager","The package system used to add and restore .NET libraries.","مدیر بسته","سامانهٔ افزودن و بازیابی کتابخانه‌های دات‌نت."],
+["68","Scoped","Service lifetime","One instance per dependency injection scope, often one per request.","محدوده‌دار","یک نمونه در هر محدودهٔ وابستگی که معمولاً یک درخواست وب است."],
+["69","Migration","Schema change","A recorded change that takes a database structure to another version.","مهاجرت","تغییر ثبت‌شده برای انتقال ساختار پایگاه داده به نسخه‌ای دیگر."],
+["70","HttpClient","Web client","A .NET class for making HTTP requests and receiving responses.","مشتری وب","کلاسی برای ارسال درخواست وب و گرفتن پاسخ."],
+["72","Authorization","Permission check","Checking if a caller has permission to use a feature.","مجوزدهی","بررسی اجازهٔ انجام یک عملیات برای درخواست‌کننده."],
+["73","Attribute","Metadata","Information attached to a type or method that a framework can inspect.","صفت","توضیح ساختاریافته‌ای روی نوع یا متد که چارچوب می‌تواند بخواند."],
+["75","OpenAPI","Service contract","A machine-readable description of HTTP endpoints and data formats.","قرارداد سرویس","سندی قابل پردازش برای معرفی مسیرها و شکل داده‌های وب."]];
+for(const [id,term,title,desc,faTitle,faDesc] of extraTerms){
+  words.push([term,faTitle,faDesc,Number(id)]);
+  englishTerms.push([title,desc]);
+}
+const wordSearch=new Map();
+words.forEach((word,i)=>{
+  wordSearch.set(word[0],[...word,...englishTerms[i]].join(' '));
+  if(english)[word[1],word[2]]=englishTerms[i];
+});
+words.sort((a,b)=>byId.get(a[3]).number-byId.get(b[3]).number);
