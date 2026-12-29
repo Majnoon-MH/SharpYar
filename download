@@ -1,0 +1,25 @@
+# .NET build outputs and test reports
+[Bb]in/
+[Oo]bj/
+TestResults/
+artifacts/
+compiler/out/
+project/release/
+*.user
+*.suo
+*.trx
+
+# Local editor and OS files
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# Local configuration and packaging
+.env
+.env.*
+!.env.example
+node_modules/
+*.zip
