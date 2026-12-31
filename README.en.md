@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Learn C# by building a library API</strong><br>
-  15 chapters · 75 interactive lessons · 10 coding challenges · ASP.NET Core project
+  15 chapters · 76 interactive lessons · 10 coding challenges · ASP.NET Core project
 </p>
 
 <p align="center">
@@ -43,14 +43,32 @@ The guide opens in Persian on your first visit. Choose **فارسی** or **Engli
 | 12 | 56–60 | Work with packages, HTTP, service lifetimes, database relationships and HttpClient. |
 | 13 | 61–65 | Add a book through a Minimal API. Learn about middleware, settings, logs and caching. |
 | 14 | 66–70 | Update and delete resources. Learn about permissions, controllers, errors and OpenAPI. |
-| 15 | 71–75 | Separate responsibilities, run unit and integration tests, and publish a build of your API. |
+| 15 | 71–76 | Separate responsibilities, test and publish your API, then create and debug your own project in VS Code. |
+
+## Learn to write your own code
+
+**Start with a sentence.** For example, “I have three books at 20 each. What should I pay?” Name the inputs, write the calculation and decide what to show. Open **Grammar** to see how C# puts these parts together.
+
+- Change the variable and number in the live example. Notice which parts of the two lines change together.
+- Look up a goal such as *store*, or select a symbol such as `=>`. In **C# sentence patterns**, replace each marked slot with your own choice.
+- Open **One calculation from console to web**. Follow the same price rule through a calculation, named values, a function and an ASP.NET Core endpoint.
+
+![Grammar guide with an interactive variable example and a searchable reference](docs/screenshots/grammar-en.png)
+
+### Take one step at a time
+
+Each lesson has a goal and a **How do I write it?** explanation. **Read one part at a time** shows a short section and remembers your place. Use **Show all text** whenever you want the whole page.
+
+In console lessons choose **Write from scratch**. Read the problem, plan one line and type it in the blank editor. You can reveal a hint or check the syntax without replacing your work. Save a reminder in **My next step** and reopen the draft from **Saved**. These drafts are separate from practice answers.
+
+![An independent writing problem with a blank editor and optional hints](docs/screenshots/writing-en.png)
 
 ## How to study
 
 Read the example and predict the result. Follow the explanation one step at a time. Try the exercise before opening its hint. Finish the exercise and the quiz to earn 10 points.
 
 - **53 console lessons** let you edit and run real C# in your browser. The editor checks your output. For `Console.ReadLine()`, open **Program input** and put each answer on its own line.
-- **22 guided lessons** ask you to fill in missing code or commands. Use the local projects below to run the database and web examples.
+- **23 guided lessons** ask you to fill in missing code or commands. Use the local projects below to run the database and web examples.
 - **15 chapter projects** ask you to solve a problem on your own. Expand **Chapter project** at the end of each chapter and use the checks to test your work. These projects are self-assessed.
 
 In **lesson 25**, change the filter to include 8. The program sorts 8, 10 and 12, then doubles each value. The editor compares the output with `16, 20, 24`.
@@ -112,6 +130,10 @@ Open [the book list](http://127.0.0.1:5182/books) in your browser. Try the reque
 
 Press `Ctrl+C` to stop the server. It stores books in memory, so new books disappear when it stops. For lesson 75, add a route to delete a book and write a test for it.
 
+### Lesson 76 · Start coding in VS Code
+
+Open the last lesson for a six-step setup checklist. It covers [VS Code](https://code.visualstudio.com/docs/csharp/get-started), the .NET SDK, C# Dev Kit, creating a console project, editing `Program.cs`, running it and [using a breakpoint](https://code.visualstudio.com/docs/csharp/debugging). You can go there early when you want to move from the browser to a local project.
+
 ## Can I build a feature on my own?
 
 Try adding a route to borrow a book. Return `404` if the book is missing and `409` if someone has already borrowed it. Test both cases and a successful loan. Explain which part of your code makes the decision and which part sends the HTTP response.
@@ -126,6 +148,7 @@ This course takes you through a first tested API. Plan more practice with persis
 | [locale.js](locale.js) | Language choice and text direction |
 | [course.js](course.js), [core.en.js](core.en.js) and [modules.js](modules.js) | Lessons, examples, exercises and quizzes |
 | [glossary.js](glossary.js) and [checkpoints.js](checkpoints.js) | Bilingual terms and chapter projects |
+| [patterns.js](patterns.js), [guide.js](guide.js), [setup.js](setup.js) | Writing goals, grammar, reference, independent prompts and VS Code lesson |
 | [app.js](app.js) | Navigation, code editor, feedback and progress |
 | [compiler](compiler/) and [assets](assets/) | Browser compiler using Roslyn and WebAssembly, fonts, icons, artwork and licenses |
 | [data-example](data-example/) and [project](project/) | EF Core demo, library API and tests |

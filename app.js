@@ -13,7 +13,7 @@ const norm=s=>s.toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replac
 const findLesson=id=>byId.get(Number(id));
 const today=(offset=0)=>{let d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const storeKey='sharpyar-1';
-let state={theme:'light',challenges:[],stars:[],practiced:[],passed:[],days:[],daily:[],draft:{},notes:{},resume:1,step:0};
+let state={theme:'light',challenges:[],stars:[],practiced:[],passed:[],days:[],daily:[],draft:{},notes:{},setup:{},intent:{},readPart:{},readMode:false,resume:1,step:0};
 let persistent=true;
 try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{persistent=false}
 function save(){
@@ -36,9 +36,9 @@ function setTheme(){document.documentElement.dataset.theme=state.theme}
 function iconButton(action,icon,title,more='',cls=''){
   return `<button type="button" class="iconbtn ${cls}" data-do="${action}" title="${title}" aria-label="${title}" ${more}>${ico(icon,20)}</button>`
 }
-const tabs=[['path','Map',T("مسیر یادگیری","Learning path")],['lab','CodeXml',T("محیط کدنویسی","Code lab")],['saved','Bookmark',T("نشان‌شده‌ها","Saved")],['words','BookOpen',T("واژه‌نامه","Glossary")]];
+const tabs=[['path','Map',T("مسیر یادگیری","Learning path")],['grammar','BookOpen',T('دستور زبان','Grammar')],['lab','CodeXml',T("محیط کدنویسی","Code lab")],['saved','Bookmark',T("نشان‌شده‌ها","Saved")],['words','LibraryBig',T("واژه‌نامه","Glossary")]];
 function header(){
-  let current=route==='lesson'?'path':route==='challenge'?'lab':route;
+  let current=route==='journey'?'grammar':route==='lesson'?'path':route==='challenge'?'lab':route;
   $('#header').innerHTML=`<div class="wrap top">
     <a class="brand" href="#path"><img src="assets/mark.svg" alt="" width="42" height="42"><span>${T("شارپ","Sharp")}<span>${T("‌یار","Yar")}</span></span></a>
     <nav aria-label="${T("منوی اصلی","Main navigation")}">${tabs.map(([r,i,t])=>`<a href="#${r}" ${r===current?'aria-current="page"':''}>${ico(i,19)}${t}</a>`).join('')}</nav>
@@ -114,10 +114,15 @@ function home(){
     <div class="hero-meta"><span>${ico('Layers',19)}${num(chapters.length)} ${T("فصل","chapters")}</span><i></i><span>${ico('BookOpen',19)}${num(lessons.length)} ${T("درس","lessons")}</span><i></i><span>${ico('Clock',18)}${duration(minutes(lessons.map(l=>l.id)))}</span></div>
     <a class="btn start" href="#lesson/${next}/${startStep}">${start} ${ico('ArrowLeft',21)}</a></div>
   </section>
+  <div class="guide-banner">
+    <div><b>${T('هدف دوره · از فکر تا کد','Your goal · From an idea to your own code')}</b>
+    <p>${T('اول بگو چه می‌خواهی، ورودی و خروجی را مشخص کن و یک خط بنویس. هر جا لازم شد شکل دستور را ببین.','Say what you want, choose inputs and outputs, then write one line. Look up the syntax as you go.')}</p></div>
+    <a class="source" href="#grammar">${ico("BookOpen",19)}${T('دستور زبان سی‌شارپ','C# grammar')} ${ico('ArrowLeft',17)}</a>
+  </div>
   <div class="dashboard"><div><div class="section-title"><h2>${T("سرفصل‌های دوره","Course outline")}</h2>
     <button class="subtle" data-do="all">${ico(all?'ChevronsDownUp':'ChevronsUpDown',18)}${all?T("بستن همه","Collapse all"):T("باز کردن همه","Expand all")}</button>
     </div><div id="outline">${chapters.map(chapterCard).join('')}</div></div>
-    <aside>${progress()}${dailyCard()}<section class="card links">
+    <aside>${state.step===3?`<div class="card resume-draft">${writeButton(findLesson(state.resume))}<p>${esc(state.intent[state.resume]||findLesson(state.resume).title)}</p></div>`:''}${progress()}${dailyCard()}<section class="card links">
     <h2>${ico('LibraryBig',22)}${T("منابع یادگیری","Resources")}</h2>
     ${ext('https://github.com/moientajik/aspnetcore-developer-roadmap',T("نقشهٔ راه <bdi dir=\"ltr\">ASP.NET Core</bdi>","Roadmap for <bdi dir=\"ltr\">ASP.NET Core</bdi>"))}
     ${ext(ms+'dotnet/csharp/',T("مستندات سی‌شارپ","C# documentation"))}
@@ -128,10 +133,11 @@ function home(){
 }
 function pageIntro(icon,title,desc){return `<div class="pageintro"><span class="tile purple">${ico(icon,26)}</span><div><h1>${title}</h1><p>${desc}</p></div></div>`}
 function savedPage(){
+  const drafts=draftList();
   const rows=lessons.filter(l=>state.stars.includes(l.id)||state.notes[l.id]?.trim());
-  app.innerHTML=pageIntro('Bookmark',T("نشان‌شده‌ها","Saved"),T("درس‌های نشان‌شده و یادداشت‌هایت را اینجا پیدا می‌کنی.","Your bookmarked lessons and notes appear here."))+(rows.length?
+  app.innerHTML=pageIntro('Bookmark',T("نشان‌شده‌ها","Saved"),T("کدهای خودت، درس‌های نشان‌شده و یادداشت‌هایت را اینجا پیدا می‌کنی.","Resume your code or find your bookmarked lessons and notes."))+drafts+(rows.length?
     `<div class="card saved">${rows.map(l=>lessonRow(l.id,true)+(state.notes[l.id]?.trim()?`<p class="my-note" dir="auto">${esc(state.notes[l.id])}</p>`:'')).join('')}</div>`:
-    `<div class="empty card">${ico('Bookmark',38)}<h2>${T("هنوز درسی نشان نکرده‌ای","No bookmarks yet")}</h2><p>${T("برای ذخیرهٔ هر درس، روی علامت نشان در کنار آن بزن.","Use the bookmark icon next to a lesson to save it.")}</p><a class="btn" href="#path">${T("سرفصل‌های دوره","Course outline")} ${ico('ArrowLeft',18)}</a></div>`)
+    drafts?'':`<div class="empty card">${ico('Bookmark',38)}<h2>${T("هنوز درسی نشان نکرده‌ای","No bookmarks yet")}</h2><p>${T("برای ذخیرهٔ هر درس، روی علامت نشان در کنار آن بزن.","Use the bookmark icon next to a lesson to save it.")}</p><a class="btn" href="#path">${T("سرفصل‌های دوره","Course outline")} ${ico('ArrowLeft',18)}</a></div>`)
 }
 function wordPage(){
   app.innerHTML=pageIntro('BookOpen',T("واژه‌نامه","Glossary"),T("مفهوم‌های کلیدی سی‌شارپ را با مثال هر درس مرور کن.","Find a C# term and jump to a lesson with an example."))+`<div class="filter card">${ico('Search')}<input id="word-filter" type="search" aria-label="${T("جستجو در واژه‌ها","Search terms")}" placeholder="${T("جستجوی فارسی یا انگلیسی...","Search in English or Persian…")}" autocomplete="off"></div><div id="words"></div>`
@@ -283,7 +289,7 @@ function freeLab(){
   <p>${T("برای خواندن داده با","To read values with")} <code dir="ltr">Console.ReadLine()</code> ${T("بخش «ورودی برنامه» را باز کن و هر مقدار را در یک خط بنویس.","open Program input and put each value on its own line.")}</p>
   <div class="tip">${ico('Info')}<span>${T("اجرای محلی با دات‌نت در مرورگر انجام می‌شود. در این محیط به شبکه، فایل‌های رایانه و سرور وب دسترسی نداری. اجرای اول کمی زمان می‌برد.","The first run takes a few seconds. This lab runs .NET in the browser. Use the separate desktop projects for files on your computer, network requests and web servers.")}</span></div>
   <button class="btn ghost" data-do="download">${ico('Download',18)} ${T("دریافت","Download")} <bdi>Program.cs</bdi></button></section>
-  <div>${editor(lessons[0].code,'lab')}</div></div>${challengeList()}`;
+  <div>${editor(lessons[0].code,'lab')}${referenceButton()}</div></div>${challengeList()}`;
   syncCode()
 }
 const btn=(href,title,icon='ArrowLeft')=>`<a class="btn" href="${href}">${title}${ico(icon,18)}</a>`;
@@ -291,6 +297,7 @@ function lessonTools(l){
   const terms=words.filter(w=>w[3]===l.id);
   const related=challenges.filter(c=>c.ref===l.id);
   return `<div class="lesson-tools">
+   ${referenceButton()}${l.language==='C#'?writeButton(l):''}
    ${l.output!=null?`<details class="hint"><summary>${ico("Terminal",17)} ${T("خروجی نمونه را حدس بزن و بررسی کن","Predict the output, then check")}</summary><p>${T("این خروجی کد اولیه با ورودی پیش‌فرض است. پس از ویرایش، نتیجهٔ خودت را مقایسه کن.","This is the original example with its default input. Compare it with your result after editing the code.")}</p><pre class="snippet" dir="ltr">${esc(l.output)}</pre></details>`:''}
    ${terms.length?`<details class="hint"><summary>${ico("BookOpen",17)} ${T("واژه‌های این درس","Terms in this lesson")}</summary>${terms.map(([term,_,desc])=>`<p><code dir="ltr">${esc(term)}</code> ${esc(desc)}</p>`).join('')}</details>`:''}
    ${related.map(c=>`<a href="#challenge/${c.id}" class="source">${ico("Target",17)} ${T("چالش بیشتر","Extra challenge")} · ${esc(c.title)}</a>`).join('')}
@@ -304,15 +311,19 @@ function lessonPage(l){
   if(step===0){
     body=`<div class="workspace"><article class="card reading">
        <div class="eyebrow">${ico('BookOpen',18)} ${T("درس","Lesson")} ${num(findLesson(id).number)} ${T("از","of")} ${num(lessons.length)}</div><h1>${esc(l.title)}</h1>
+       ${readingControls()}${howToWrite(l)}
        ${l.text.split(/(?<!\|)\|(?!\|)/).map(p=>`<p>${fmt(p)}</p>`).join('')}
+       ${l===setupLesson?setupGuide():''}
        <h3 class="walk">${ico("ListChecks",20)}${T("کد را دنبال کن","Follow the code")}</h3><p>${fmt(l.trace)}</p>
        <div class="tip">${ico('Lightbulb',21)}<span>${fmt(l.tip)}</span></div>
-       <div class="actions">${btn('#lesson/'+id+'/1',T("حل تمرین","Try the exercise"))}${ext(g.url,g.ref)}</div>
+       <div class="actions">${btn('#lesson/'+id+'/1',T("حل تمرین","Try the exercise"))}${l===setupLesson?ext('https://code.visualstudio.com/docs/csharp/get-started',T('راهنمای نصب','VS Code guide')):ext(g.url,g.ref)}</div>
        </article><div class="example-panel">
        ${editor(l.code,'ex'+id,l.language,l.language==='C#',l.input)}
        <p class="savetip">${ico('Info',16)}${l.language==='C#'?T("این کد را می‌توانی همین‌جا تغییر بدهی و اجرا کنی.","Edit and run this example here."):T("این نمونه را در پروژه یا ترمینال رایانه امتحان کن.","Try this example in the matching project or terminal on your computer.")}</p>
        ${lessonTools(l)}
        ${((id>=37&&id<=40)||id===71)?`<a class="source" href="project/Library.Api/Program.cs" target="_blank">${ico('FolderOpen',18)} ${T("مشاهدهٔ کد پروژهٔ همراه","View the project code")}</a>`:(id===29||id===30)?`<a class="source" href="data-example/Program.cs" target="_blank">${ico('FolderOpen',18)} ${T("کد نمونهٔ کار با داده","View the data example")}</a>`:''}</div></div>`
+  }else if(step===3){
+    body=writePage(l);
   }else if(step===1){
     const solved=state.practiced.includes(id);
     body=`<div class="${t.output!=null?'workspace':'narrow'}"><article class="card reading">
@@ -322,6 +333,7 @@ function lessonPage(l){
       `<pre class="snippet" dir="ltr">${highlight(t.line)}</pre>${choices(t.choices,id,'gap')}`}
       <details class="hint"><summary>${ico('Lightbulb',17)} ${T("راهنمایی","Hint")}</summary><p>${fmt(t.hint)}</p></details>
       ${t.output!=null?`<details class="hint"><summary>${ico('CodeXml',17)} ${T("مشاهدهٔ راه‌حل","Show solution")}</summary><pre class="snippet" dir="ltr">${highlight(t.solution)}</pre></details>`:''}
+      ${referenceButton()}
       <div id="feedback" aria-live="polite">${solved?feedback(true,T("این تمرین را با موفقیت حل کرده‌ای.","You have solved this exercise.")):''}</div>
       <div class="actions" id="continue">${solved?nextAction():''}</div></article>
       ${t.output!=null?`<div class="example-panel">${editor(l.code,'work'+id,'C#',true,l.input,t.output)}</div>`:''}</div>`
@@ -338,6 +350,7 @@ function lessonPage(l){
     ${body}
     <div class="lessonfoot"><a href="${l.previous?'#lesson/' +l.previous:'#path'}">${ico('ChevronRight',18)} ${l.previous?T("درس قبلی","Previous lesson"):T("سرفصل‌ها","Outline")}</a>
     ${has?T("<b>✓ درس تکمیل شد</b>","<b>✓ Lesson complete</b>"):''}<a href="${l.next?'#lesson/'+l.next:'#path'}">${l.next?T("درس بعدی","Next lesson"):T("سرفصل‌ها","Outline")} ${ico('ChevronLeft',18)}</a></div>`
+  if(step===0)applyReading(l.id);
   if($('#gutter'))syncCode();
 }
 function choices(items,seed,type){
@@ -403,7 +416,7 @@ function showSearch(){
 }
 function search(term){
   let needle=norm(term);
-  const rank=l=>[l.title,l.group.title,...l.searchTitles,words.filter(w=>w[3]===l.id).map(w=>w[0]).join(' '),l.text,l.code,l.trace].findIndex(x=>norm(x).includes(needle));
+  const rank=l=>[l.title,l.group.title,...l.searchTitles,patterns.get(l.id).goal,words.filter(w=>w[3]===l.id).map(w=>w[0]).join(' '),l.text,l.code,l.trace].findIndex(x=>norm(x).includes(needle));
   const result=lessons.filter(l=>rank(l)>-1).sort((a,b)=>rank(a)-rank(b));
   $('#hits').innerHTML=result.map(l=>`<a href="#lesson/${l.id}"><span class="tile ${l.group.color}">${ico(l.group.icon,19)}</span><div>${l.title}<small>${T("فصل","Chapter")} ${sectionNames[l.group.id-1]} · ${T("درس","Lesson")} ${num(l.number)}</small></div>${ico('ChevronLeft',17)}</a>`).join('')||T("<p>درسی پیدا نشد. واژهٔ دیگری را امتحان کن.</p>","<p>No matching lesson. Try a different term.</p>")
 }
@@ -493,11 +506,19 @@ function download(){
   const link=document.createElement('a');link.download='Program.cs';link.href=href;link.click();setTimeout(()=>URL.revokeObjectURL(href),3000)
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('#hits a'))modal.close();
+  if(e.target.closest('#hits a, #pattern-results a')&&modal.open)modal.close();
   if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}
   const el=e.target.closest('button[data-do]');if(!el)return;
   const action=el.dataset.do, id=Number(el.dataset.id);
   switch(action){
+    case 'read-mode':state.readMode=!state.readMode;save();applyReading(lesson.id);break;
+    case 'read-back':case 'read-next':applyReading(lesson.id,action==='read-next'?1:-1);break;
+    case 'reference':openReference();break;
+    case 'symbol':{
+      const field=$('#pattern-filter');
+      field.value=field.value===el.dataset.token?'':el.dataset.token;
+      searchPatterns(field.value);break;
+    }
     case 'language':switchLanguage();break;
     case 'theme': state.theme=state.theme==='dark'?'light':'dark';setTheme();save();header();break;
     case 'all':expanded=expanded.size===chapters.length?new Set():new Set(chapters.map(g=>g.id));home();break;
@@ -530,6 +551,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const {id,value}=e.target;
+  if(id==='pattern-filter')searchPatterns(value);
+  if(id==='intention'){state.intent[lesson.id]=value;save()}
   if(id==='query')search(value);
   if(id==='word-filter')filterWords(value);
   if(id==='code'||id==='stdin'){
@@ -540,6 +563,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('scroll',e=>{if(e.target.id==='code')syncScroll()},true);
 document.addEventListener('change',e=>{
+  if(e.target.id==='var-name'||e.target.id==='var-value')updateSentence();
+  if(e.target.hasAttribute('data-setup')){state.setup[e.target.dataset.setup]=e.target.checked;save()}
   if(e.target.id==='example'&&e.target.value){
     const l=findLesson(e.target.value);setCode(l.code,l.input);e.target.value='';
   }
@@ -560,10 +585,10 @@ function render(){
   if(running)stopWorker();
   if(route==='path')homeScroll=window.scrollY;
   const [name,id,n]=location.hash.slice(1).split('/');
-  route=name==='challenge'&&challenges[+id-1]?'challenge':name==='lesson'&&findLesson(id)?'lesson':tabs.some(t=>t[0]===name)?name:'path';
+  route=name==='journey'?'journey':name==='challenge'&&challenges[+id-1]?'challenge':name==='lesson'&&findLesson(id)?'lesson':tabs.some(t=>t[0]===name)?name:'path';
   header();let title=tabs.find(t=>t[0]===route)?.[2];
   if(route==='lesson'){
-    lesson=findLesson(id);step=[0,1,2].includes(+n)?+n:0;
+    lesson=findLesson(id);step=+n===3&&lesson.language==='C#'?3:[0,1,2].includes(+n)?+n:0;
     state.started=true;state.resume=lesson.id;state.step=step;save();
     expanded.add(lesson.group.id);
     lessonPage(lesson);title=lesson.title
@@ -572,6 +597,8 @@ function render(){
   else if(route==='lab')freeLab();
   else if(route==='challenge'){title=challenges[+id-1].title;codingChallenge(challenges[+id-1])}
   else if(route==='words')wordPage();
+  else if(route==='grammar')grammarPage();
+  else if(route==='journey'){title=T('یک محاسبه از کنسول تا وب','One calculation from console to web');journeyPage([0,1,2,3].includes(+id)?+id:0)}
   document.title=title+T(" | شارپ‌یار"," | SharpYar");
   window.scrollTo(0,route==='path'?homeScroll:0);
 }
