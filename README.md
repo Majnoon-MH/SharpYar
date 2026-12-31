@@ -1,183 +1,173 @@
 <p align="center">
-  <img src="assets/mark.svg" width="64" alt="نشان شارپ‌یار">
+  <img src="assets/mark.svg" width="64" alt="SharpYar logo">
 </p>
 
-<h1 align="center">شارپ‌یار | SharpYar</h1>
+<h1 align="center">SharpYar | شارپ‌یار</h1>
 
-<p align="center" dir="rtl">
-  <strong>سی‌شارپ را با ساختن یک کتابخانه یاد بگیر</strong><br>
-  ۱۵ فصل · ۷۶ درس تعاملی · ۱۰ چالش کدنویسی · یک پروژهٔ وب با ASP.NET Core
+<p align="center">
+  <strong>Learn C# by building a library API</strong><br>
+  15 chapters · 76 interactive lessons · 10 coding challenges · ASP.NET Core project
 </p>
 
-<p align="center" dir="ltr">
-  <a href="README.en.md"><strong>Read in English</strong></a> · <a href="https://github.com/Majnoon-MH/SharpYar/archive/refs/heads/main.zip">Download ZIP</a><br>
-  Learn C# in Persian or English, run code offline and build your first ASP.NET Core API.
+<p align="center">
+  <a href="README.fa.md" lang="fa" dir="rtl"><strong>راهنمای فارسی</strong></a> · <a href="https://github.com/Majnoon-MH/SharpYar/archive/refs/heads/main.zip">Download ZIP</a>
 </p>
 
-![صفحهٔ اصلی شارپ‌یار با سرفصل‌ها، پیشرفت یادگیری و چالش روزانه](docs/screenshots/dashboard.png)
+![English learning path with a chapter list, progress and a daily challenge](docs/screenshots/dashboard-en.png)
 
-<div dir="rtl" lang="fa">
+If you know a little programming and have never written C#, start here. First you store a book title and a count. Later you find a book by its ID. By the end, you can explain how a web request reaches your C# code and write tests for a book that exists and one that is missing.
 
-اگر با مفاهیم سادهٔ برنامه‌نویسی آشنایی داری و تا حالا سی‌شارپ ننوشته‌ای، از درس اول شروع کن. در هر فصل یک بخش از برنامهٔ کتابخانه را می‌سازی. هدف این است که در پایان بتوانی مسیر یک درخواست وب را تا کد سی‌شارپ دنبال کنی و برای رفتارش تست بنویسی.
+## Start in three steps
 
-## شروع در سه گام
+1. [Download the ZIP](https://github.com/Majnoon-MH/SharpYar/archive/refs/heads/main.zip) and extract the whole folder, or clone this repository.
+2. Open [index.html](index.html) from the extracted folder in Chrome or Edge. Keep the scripts and the `assets` folder next to it. The lessons and C# console editor work offline without installing .NET.
+3. Choose **English** at the top, then **Start learning**. Change the text inside the quotes in `Console.WriteLine("Hello, World!");` and press `Ctrl+Enter`. The first run can take a few seconds.
 
-۱. از منوی **Code** در گیت‌هاب، **Download ZIP** را انتخاب کن و تمام فایل‌ها را از حالت فشرده بیرون بیاور. اگر مخزن را با Git گرفته‌ای، مستقیم به گام بعد برو.
+The guide opens in Persian on your first visit. Choose **فارسی** or **English** to switch languages at the same step. You can also open `index.html?lang=en` or `index.html?lang=fa` in the address bar. Both languages share your progress, saved lessons, notes and code in the same browser.
 
-۲. فایل [index.html](index.html) را از پوشهٔ پروژه در Chrome یا Edge باز کن. فایل‌های کنار آن و پوشهٔ `assets` را کنار هم نگه دار. برای درس‌ها و اجرای کد کنسولی در مرورگر به اینترنت یا نصب دات‌نت نیاز نداری.
+## From your first variable to a web API
 
-۳. روی **شروع یادگیری** بزن. در اولین درس، متن داخل `Console.WriteLine` را عوض کن و با `Ctrl+Enter` نتیجه را ببین. اولین اجرا چند ثانیه طول می‌کشد.
-
-دکمهٔ **English** زبان درس، تمرین، آزمون و راهنما را عوض می‌کند. با **فارسی** به همین بخش برمی‌گردی. با جابه‌جایی بین دو زبان، یادداشت، کد و پیشرفتت در همان مرورگر حفظ می‌شود.
-
-## از اولین متغیر تا وب‌سرویس
-
-در درس‌های اول، نام و تعداد کتاب‌ها را در متغیرها نگه می‌داری. بعد تابعی برای محاسبهٔ جریمه می‌نویسی و کتاب‌ها را با شناسه پیدا می‌کنی. در پروژهٔ آخر، همین جست‌وجو را به یک مسیر وب تبدیل می‌کنی که برای کتاب موجود پاسخ `200` و برای کتاب پیدا‌نشده پاسخ `404` می‌دهد.
-
-| فصل | درس‌ها | مهارت و کاربرد آن در کتابخانه |
+| Chapter | Lessons | What you will practise |
 | --- | --- | --- |
-| ۱ | ۱ تا ۵ | برنامهٔ اول، متغیرها، ورودی و ساخت پروژه با دات‌نت و Git |
-| ۲ | ۶ تا ۱۰ | ساختار فایل، دقت محاسبات قیمت، رشته، تبدیل نوع و محدودهٔ متغیر |
-| ۳ | ۱۱ تا ۱۵ | شرط، حلقه و متد برای محاسبهٔ جریمه |
-| ۴ | ۱۶ تا ۲۰ | آرگومان، ارجاع، چندتایی و تعریف وضعیت با enum |
-| ۵ | ۲۱ تا ۲۵ | آرایه، فهرست، دیکشنری، مدیریت خطا و جست‌وجو با LINQ |
-| ۶ | ۲۶ تا ۳۰ | مجموعه، صف، پشته، اجرای با تأخیر، گروه‌بندی و صفحه‌بندی |
-| ۷ | ۳۱ تا ۳۵ | مدل‌سازی کتاب با کلاس، سازنده، ارث‌بری، رابط و رکورد |
-| ۸ | ۳۶ تا ۴۰ | تفاوت کپی مقدار و ارجاع، انتزاع، جنریک، متد توسعه و رویداد |
-| ۹ | ۴۱ تا ۴۵ | مقادیر تهی، لامبدا، JSON و برنامه‌نویسی ناهمگام برای گزارش موجودی |
-| ۱۰ | ۴۶ تا ۵۰ | اشکال‌زدایی، آزاد کردن منابع، تاریخ، لغو کار و هم‌زمانی |
-| ۱۱ | ۵۱ تا ۵۵ | اعتبارسنجی، تزریق وابستگی و تبدیل LINQ به SQL با EF Core |
-| ۱۲ | ۵۶ تا ۶۰ | بسته‌ها، HTTP، طول عمر سرویس، رابطه‌های پایگاه داده و HttpClient |
-| ۱۳ | ۶۱ تا ۶۵ | ساخت Minimal API، ثبت کتاب، میان‌افزار، تنظیمات، ثبت رویداد و کش |
-| ۱۴ | ۶۶ تا ۷۰ | ویرایش و حذف، مجوز دسترسی، کنترلرها، گزارش خطا و OpenAPI |
-| ۱۵ | ۷۱ تا ۷۶ | طراحی، تست، انتشار، پروژهٔ کتابخانه و شروع کار با وی‌اس کد |
+| 1 | 1–5 | Print a message, store values, read input and start a .NET project with Git. |
+| 2 | 6–10 | Read a C# file, calculate prices, compare text, convert values and understand scope. |
+| 3 | 11–15 | Use conditions, loops and methods to calculate late fees. |
+| 4 | 16–20 | Pass arguments, work with references, return a tuple and name states with an enum. |
+| 5 | 21–25 | Find books using arrays, lists, dictionaries and LINQ. Handle errors. |
+| 6 | 26–30 | Remove duplicates, use a queue or stack, and group or page query results. |
+| 7 | 31–35 | Model a book with classes, constructors, inheritance, interfaces and records. |
+| 8 | 36–40 | Compare structs and classes. Use abstraction, generics, extension methods and events. |
+| 9 | 41–45 | Handle missing values, use lambdas, read JSON and build a stock report with async code. |
+| 10 | 46–50 | Debug problems, close streams, check dates, cancel tasks and protect shared data. |
+| 11 | 51–55 | Validate input, pass in a service and see how EF Core turns LINQ into SQL. |
+| 12 | 56–60 | Work with packages, HTTP, service lifetimes, database relationships and HttpClient. |
+| 13 | 61–65 | Add a book through a Minimal API. Learn about middleware, settings, logs and caching. |
+| 14 | 66–70 | Update and delete resources. Learn about permissions, controllers, errors and OpenAPI. |
+| 15 | 71–76 | Separate responsibilities, test and publish your API, then create and debug your own project in VS Code. |
 
-## چطور از یک فکر به کد برسم؟
+## Learn to write your own code
 
-**با یک جمله شروع کن.** مثلاً سه کتاب دارم که قیمت هرکدام ۲۰ است. چقدر باید بپردازم؟ ورودی‌ها را نام‌گذاری کن، محاسبه را بنویس و مشخص کن چه چیزی باید نمایش داده شود. بخش **دستور زبان** به تو نشان می‌دهد این بخش‌ها چطور کنار هم قرار می‌گیرند.
+**Start with a sentence.** For example, “I have three books at 20 each. What should I pay?” Name the inputs, write the calculation and decide what to show. Open **Grammar** to see how C# puts these parts together.
 
-- در مثال زنده، نام و مقدار متغیر را تغییر بده. ببین کدام قسمت‌های دو خط باید با هم عوض شوند.
-- هدفی مثل «تغییر مقدار» را جست‌وجو کن یا نشانه‌ای مانند `=>` را انتخاب کن. در «الگوهای ساخت جمله در سی‌شارپ» جای خالی‌ها را با انتخاب خودت پر کن.
-- «یک محاسبه از کنسول تا وب» را باز کن. همان محاسبهٔ قیمت را از یک عبارت ساده تا متغیرها، تابع و مسیر وب دنبال کن.
+- Change the variable and number in the live example. Notice which parts of the two lines change together.
+- Look up a goal such as *store*, or select a symbol such as `=>`. In **C# sentence patterns**, replace each marked slot with your own choice.
+- Open **One calculation from console to web**. Follow the same price rule through a calculation, named values, a function and an ASP.NET Core endpoint.
 
-![راهنمای دستور زبان با نمونهٔ زندهٔ متغیر و جست‌وجوی نشانه‌ها](docs/screenshots/grammar.png)
+![Grammar guide with an interactive variable example and a searchable reference](docs/screenshots/grammar-en.png)
 
-### هر بار یک بخش
+### Take one step at a time
 
-هر درس هدفی دارد. «چطور این کد را بسازم؟» را باز کن تا دلیل انتخاب ساختار را بفهمی. با **هر بار یک بخش** متن کوتاه‌تری نمایش داده می‌شود و جای توقف در همان مرورگر می‌ماند. هر وقت خواستی «نمایش تمام متن» را بزن.
+Each lesson has a goal and a **How do I write it?** explanation. **Read one part at a time** shows a short section and remembers your place. Use **Show all text** whenever you want the whole page.
 
-در درس‌های کنسولی **از صفحهٔ خالی بنویس** را انتخاب کن. مسئله را بخوان و با یک خط شروع کن. برای راهنمایی می‌توانی الگو را ببینی و کدت دست‌نخورده می‌ماند. قبل از توقف، در «قدم بعدی من» یک یادآوری بنویس. در «نشان‌شده‌ها» پیش‌نویس خودت را جدا از پاسخ تمرین پیدا می‌کنی.
+In console lessons choose **Write from scratch**. Read the problem, plan one line and type it in the blank editor. You can reveal a hint or check the syntax without replacing your work. Save a reminder in **My next step** and reopen the draft from **Saved**. These drafts are separate from practice answers.
 
-![مسئلهٔ نوشتن مستقل با ویرایشگر خالی و راهنمای اختیاری](docs/screenshots/writing.png)
+![An independent writing problem with a blank editor and optional hints](docs/screenshots/writing-en.png)
 
-## تمرین و بازخورد
+## How to study
 
-هر درس سه بخش دارد. ابتدا مثال را بخوان، سپس تمرین را حل کن و در پایان به سؤال آزمون پاسخ بده. با تکمیل تمرین و آزمون، درس به‌عنوان تمام‌شده ثبت می‌شود و ۱۰ امتیاز می‌گیری.
+Read the example and predict the result. Follow the explanation one step at a time. Try the exercise before opening its hint. Finish the exercise and the quiz to earn 10 points.
 
-در ۵۳ درس کد کنسولی را در مرورگر اجرا می‌کنی. پیش از اجرا، خروجی را حدس بزن و بعد با توضیح گام‌به‌گام مقایسه کن. ۲۳ درس دیگر تمرین جای خالی دارند. برای اجرای پروژه‌های پایگاه داده و وب، از دستورهای پایین صفحه استفاده کن.
+- **53 console lessons** let you edit and run real C# in your browser. The editor checks your output. For `Console.ReadLine()`, open **Program input** and put each answer on its own line.
+- **23 guided lessons** ask you to fill in missing code or commands. Use the local projects below to run the database and web examples.
+- **15 chapter projects** ask you to solve a problem on your own. Expand **Chapter project** at the end of each chapter and use the checks to test your work. These projects are self-assessed.
 
-در انتهای هر فصل، **پروژهٔ کوچک فصل** را باز کن. سعی کن بدون نگاه به پاسخ‌های درس، برنامه را بنویسی. با ورودی‌ها و نتیجه‌های پیشنهادی خودت آن را بررسی کن. این پروژه‌ها جدا از امتیاز درس‌ها هستند.
+In **lesson 25**, change the filter to include 8. The program sorts 8, 10 and 12, then doubles each value. The editor compares the output with `16, 20, 24`.
 
-در **درس ۲۵** شرط فیلتر را تغییر می‌دهی تا عدد ۸ هم وارد گزارش شود. ویرایشگر کد را اجرا می‌کند و خروجی واقعی را با نتیجهٔ مورد انتظار می‌سنجد.
+![Lesson 25 with the LINQ exercise, expected result and output from the editor](docs/screenshots/exercise-en.png)
 
-![تمرین درس ۲۵ با کد سی‌شارپ، خروجی LINQ و تأیید پاسخ درست](docs/screenshots/exercise.png)
-
-در **محیط کدنویسی** می‌توانی یک نمونه را تغییر بدهی، از صفر کد بنویسی یا فایل `Program.cs` را بگیری. در ده چالش مستقل، هر تابع با چند ورودی بررسی می‌شود. برای مثال، در چالش دیرکرد می‌بینی تابع برای روز منفی، پایان مهلت رایگان و رسیدن به سقف جریمه چه برمی‌گرداند.
+In **Code lab**, start with an example or a blank file. Download your work as `Program.cs`. Try the ten coding challenges to test one function with several inputs. For example, the late fee challenge checks negative days, the last free day and the maximum fee.
 
 <details>
-<summary><strong>نمایش چالش جریمهٔ دیرکرد در حالت تاریک</strong></summary>
+<summary><strong>See the late fee challenge in dark mode</strong></summary>
 
-![تابع محاسبهٔ جریمه و نتیجهٔ هر پنج تست در حالت تاریک](docs/screenshots/challenge.png)
+![Late fee function and results of five test cases](docs/screenshots/challenge-en.png)
 
 </details>
 
-### ابزارهای یادگیری
+Press `/` to find a lesson. Use **Glossary** to look up words in either language and jump to a related lesson. Open **Saved** to see your notes and bookmarks.
 
-- با کلید `/` بین درس‌ها جست‌وجو کن. از واژه‌نامه هم می‌توانی به درس مربوط به هر اصطلاح بروی.
-- برای <code dir="ltr">Console.ReadLine()</code> قسمت «ورودی برنامه» را باز کن و هر مقدار را در یک خط بنویس. هنگام اجرا، دکمهٔ «توقف اجرا» برنامه را متوقف می‌کند.
-- با آیکون دفترچه یادداشت بنویس. در «نشان‌شده‌ها» هم درس‌های ذخیره‌شده را می‌بینی و هم یادداشت‌هایت را.
+**Progress stays in your browser.** Moving the file, using another browser or clearing browser data may make your saved work unavailable. Keep a separate copy of code you want to keep.
 
-**محل ذخیرهٔ پیشرفت** همان مرورگری است که راهنما را با آن باز می‌کنی. تغییر مرورگر یا مسیر فایل و پاک کردن داده‌های مرورگر ممکن است دسترسی به پیشرفت، یادداشت‌ها و کدهای ذخیره‌شده را از بین ببرد.
-
-### نمای موبایل
+### On a phone
 
 <p align="center">
-  <img src="docs/screenshots/mobile.png" width="31%" alt="مسیر یادگیری روی موبایل">
-  <img src="docs/screenshots/quiz.png" width="31%" alt="آزمون درس سوم و توضیح پاسخ درست">
-  <img src="docs/screenshots/glossary.png" width="31%" alt="واژه‌نامهٔ فارسی و انگلیسی با پیوند به درس‌ها">
+  <img src="docs/screenshots/mobile-en.png" width="31%" alt="Mobile learning path">
+  <img src="docs/screenshots/quiz-en.png" width="31%" alt="Quiz with an explanation of the correct answer">
+  <img src="docs/screenshots/glossary-en.png" width="31%" alt="Glossary with links to lessons">
 </p>
 
-## اجرای پروژه‌های همراه
+## Run the companion projects
 
-برای دو نمونهٔ زیر [بستهٔ توسعهٔ دات‌نت ۱۰](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) را نصب کن و ترمینال را در پوشه‌ای باز کن که `index.html` داخل آن است. بار اول برای دریافت بسته‌های NuGet به اینترنت نیاز داری.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Open a terminal in the folder that contains `index.html`. The first run needs internet access to get NuGet packages.
 
-### درس‌های ۵۴ و ۵۵ · از LINQ تا SQL
+### Lessons 54 and 55 · From LINQ to SQL
 
-[کد مثال EF Core](data-example/Program.cs) کتاب‌های موجود را از SQLite می‌خواند، دستور SQL تولیدشده را نشان می‌دهد و نام یک کتاب را عوض می‌کند. با هر اجرا، پایگاه داده در حافظه از نو ساخته می‌شود.
-
-</div>
+The [EF Core example](data-example/Program.cs) shows the SQL for a query, reads available books from SQLite, and changes a title. Each run creates a fresh database in memory.
 
 ```sh
 dotnet run --project data-example
 ```
 
-<div dir="rtl" lang="fa">
+Look for `Dune, Atlas` before the change and `Dune, World Atlas` after it. Find the line in C# that saves the change.
 
-### فصل آخر · ساخت API کتابخانه
+### Final chapter · Library API
 
-دستور اول [هشت تست واحد و یکپارچه](project/Library.Tests/Tests.cs) را اجرا می‌کند. دستور دوم [سرویس کتابخانه](project/Library.Api/Program.cs) را روی رایانهٔ خودت راه می‌اندازد.
-
-</div>
+The first command runs [eight unit and integration tests](project/Library.Tests/Tests.cs). The second starts the [library API](project/Library.Api/Program.cs) on your computer.
 
 ```sh
 dotnet test project/Library.slnx
 dotnet run --project project/Library.Api --urls http://127.0.0.1:5182
 ```
 
-<div dir="rtl" lang="fa">
+Open [the book list](http://127.0.0.1:5182/books) in your browser. Try the requests in [requests.http](project/requests.http).
 
-[فهرست کتاب‌ها](http://127.0.0.1:5182/books) را در مرورگر باز کن. برای امتحان کردن درخواست‌های بیشتر از فایل [requests.http](project/requests.http) استفاده کن.
-
-| درخواست | نتیجهٔ مورد انتظار |
+| Request | Expected result |
 | --- | --- |
-| `GET /books` | فهرست کتاب‌ها |
-| `GET /books/1` | کتاب اولیه با عنوان Dune |
-| `GET /books/9999` | پاسخ `404` برای شناسهٔ ناموجود |
-| `POST /books` با بدنهٔ `{"title":"Emma"}` | پاسخ `201` و نشانی کتاب جدید |
+| `GET /books` | List of books |
+| `GET /books/1` | The first book, Dune |
+| `GET /books/9999` | `404` for a missing ID |
+| `POST /books` with `{"title":"Emma"}` | `201` and the address of the new book |
 
-سرویس را با `Ctrl+C` متوقف کن. این پروژه کتاب‌ها را در حافظهٔ برنامه نگه می‌دارد و با توقف سرویس داده‌های تازه پاک می‌شوند. برای تمرین بیشتر، در درس ۷۵ مسیر حذف کتاب را اضافه کن و برای آن تست بنویس.
+Press `Ctrl+C` to stop the server. It stores books in memory, so new books disappear when it stops. For lesson 75, add a route to delete a book and write a test for it.
 
-### درس ۷۶ · شروع کار با وی‌اس کد
+### Lesson 76 · Start coding in VS Code
 
-درس آخر شش گام دارد. نصب [وی‌اس کد](https://code.visualstudio.com/docs/csharp/get-started)، بستهٔ توسعه و افزونهٔ سی‌شارپ را بررسی می‌کنی. بعد پروژهٔ کنسولی می‌سازی، فایل `Program.cs` را تغییر می‌دهی، اجرا می‌کنی و با [نقطهٔ توقف](https://code.visualstudio.com/docs/csharp/debugging) مقدار متغیرها را می‌بینی. هر وقت خواستی از مرورگر به پروژهٔ واقعی بروی، می‌توانی زودتر این درس را باز کنی.
+Open the last lesson for a six-step setup checklist. It covers [VS Code](https://code.visualstudio.com/docs/csharp/get-started), the .NET SDK, C# Dev Kit, creating a console project, editing `Program.cs`, running it and [using a breakpoint](https://code.visualstudio.com/docs/csharp/debugging). You can go there early when you want to move from the browser to a local project.
 
-## چطور بفهمم آماده‌ام؟
+## Can I build a feature on my own?
 
-یک قابلیت تازه به کتابخانه اضافه کن. برای نمونه، برای امانت دادن کتاب یک مسیر بنویس. اگر کتاب وجود ندارد پاسخ ۴۰۴ بده و اگر قبلاً امانت رفته پاسخ ۴۰۹ برگردان. برای هر دو حالت و یک امانت موفق تست بنویس. بعد توضیح بده که کدام بخش کد تصمیم می‌گیرد و کدام بخش پاسخ HTTP را می‌سازد.
+Try adding a route to borrow a book. Return `404` if the book is missing and `409` if someone has already borrowed it. Test both cases and a successful loan. Explain which part of your code makes the decision and which part sends the HTTP response.
 
-این مسیر برای ساخت اولین وب‌سرویس آزمایش‌شده طراحی شده است. پیاده‌سازی کامل احراز هویت، کار با پایگاه دادهٔ پایدار و نگهداری سرویس در محیط عملیاتی به تمرین بیشتری نیاز دارند.
+This course takes you through a first tested API. Plan more practice with persistent storage, full sign-in and permission checks, and operating a live service before using it with real users.
 
-## راهنمای فایل‌ها
+## Project files
 
-| فایل یا پوشه | کاربرد |
+| File or folder | Purpose |
 | --- | --- |
-| [index.html](index.html) و [style.css](style.css) | صفحهٔ اصلی و ظاهر واکنش‌گرا |
-| [locale.js](locale.js) | انتخاب زبان و جهت نمایش |
-| [course.js](course.js)، [core.en.js](core.en.js) و [modules.js](modules.js) | متن درس‌ها، مثال‌ها، تمرین‌ها و آزمون‌ها |
-| [glossary.js](glossary.js) و [checkpoints.js](checkpoints.js) | واژه‌نامهٔ دوزبانه و پروژه‌های پایان فصل |
-| [tests/guide.cjs](tests/guide.cjs) | آزمایش راهنما در مرورگر با [دستورهای اجرای تست](README.en.md#checking-the-guide) |
-| [patterns.js](patterns.js)، [guide.js](guide.js) و [setup.js](setup.js) | الگوهای کد، دستور زبان، نوشتن مستقل و درس وی‌اس کد |
-| [app.js](app.js) | نمایش درس‌ها، اجرای تمرین‌ها و ذخیرهٔ پیشرفت |
-| [compiler](compiler/) | کد کامپایلر سی‌شارپ در مرورگر با Roslyn و WebAssembly |
-| [assets](assets/) | کامپایلر آماده، قلم‌ها، آیکون‌ها، تصویر جلد و مجوزهای وابستگی‌ها |
-| [data-example](data-example/) و [project](project/) | نمونهٔ EF Core، وب‌سرویس کتابخانه و تست‌های آن |
+| [index.html](index.html) and [style.css](style.css) | Page and responsive layout |
+| [locale.js](locale.js) | Language choice and text direction |
+| [course.js](course.js), [core.en.js](core.en.js) and [modules.js](modules.js) | Lessons, examples, exercises and quizzes |
+| [glossary.js](glossary.js) and [checkpoints.js](checkpoints.js) | Bilingual terms and chapter projects |
+| [patterns.js](patterns.js), [guide.js](guide.js), [setup.js](setup.js) | Writing goals, grammar, reference, independent prompts and VS Code lesson |
+| [app.js](app.js) | Navigation, code editor, feedback and progress |
+| [compiler](compiler/) and [assets](assets/) | Browser compiler using Roslyn and WebAssembly, fonts, icons, artwork and licenses |
+| [data-example](data-example/) and [project](project/) | EF Core demo, library API and tests |
 
-## منابع و اعتبارها
+## Checking the guide
 
-سرفصل‌ها از [نقشهٔ راه توسعه‌دهندهٔ ASP.NET Core](https://github.com/moientajik/aspnetcore-developer-roadmap) با تمرکز بر یادگیری سی‌شارپ انتخاب شده‌اند. طراحی درس‌های کوتاه و بازخورد فوری از معرفی عمومی [فینکا](https://finca.ir/) الهام گرفته است.
+If you change the guide, you can run the [browser tests](tests/guide.cjs) with Node.js and Google Chrome. From the project folder run the following commands. Only the package installation needs internet access.
 
-برای مطالعهٔ بیشتر، راهنماهای مایکروسافت دربارهٔ [زبان سی‌شارپ](https://learn.microsoft.com/en-us/dotnet/csharp/)، [دسترسی به داده](https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app)، [ساخت Minimal API](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0) و [تست یکپارچه](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0) را ببین.
+```sh
+npm install --no-save --package-lock=false playwright-core
+node tests/guide.cjs
+```
 
-مجوزهای [دات‌نت](assets/dotnet-LICENSE.txt)، [Roslyn](assets/Roslyn-LICENSE.txt)، [وزیرمتن](assets/Vazirmatn-LICENSE.txt)، [JetBrains Mono](assets/JetBrainsMono-LICENSE.txt) و [Lucide](assets/Lucide-LICENSE.txt) همراه پروژه‌اند. [متن درخواست ساخت تصویر جلد](assets/cover-prompt.txt) و [تصاویر محیط برنامه](docs/screenshots/) هم در مخزن قرار دارند.
+The test opens the guide offline, checks progress across languages, runs the console examples and solutions, completes the quizzes and challenges, and checks both layouts at phone and desktop widths.
 
-</div>
+## Sources and credits
+
+The [ASP.NET Core developer roadmap](https://github.com/moientajik/aspnetcore-developer-roadmap) helped shape the topics. The short lessons and immediate feedback were inspired by [Finca](https://finca.ir/).
+
+For more detail, see Microsoft Learn on [C#](https://learn.microsoft.com/en-us/dotnet/csharp/), [EF Core](https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app), [Minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0) and [integration tests](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0).
+
+The repository includes licenses for [.NET](assets/dotnet-LICENSE.txt), [Roslyn](assets/Roslyn-LICENSE.txt), [Vazirmatn](assets/Vazirmatn-LICENSE.txt), [JetBrains Mono](assets/JetBrainsMono-LICENSE.txt) and [Lucide](assets/Lucide-LICENSE.txt), plus the [cover prompt](assets/cover-prompt.txt) and [screenshots](docs/screenshots/).
